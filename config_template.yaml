@@ -1,0 +1,28 @@
+# 截图 AI 问答助手 配置文件
+# 复制此文件为 config.yaml 并修改其中的配置项
+
+# ── AI 模型 API 配置（OpenAI 兼容格式） ──
+# 支持：ChatGPT / 通义千问(阿里云) / DeepSeek / 智谱GLM / Kimi / 豆包 等
+api:
+  key: "your-api-key-here"                           # API 密钥
+  base_url: "https://api.openai.com/v1/chat/completions"
+  model: "gpt-4o"                        # 必须使用支持图片的视觉模型（VL模型）
+
+# ── 截图与答题配置 ──
+screenshot:
+  region: null                # 固定截图区域 [x, y, w, h]，null 表示每次手动框选
+  interval: 1                 # 截图轮询间隔（秒）
+
+question:
+  next_delay: 1               # 点击正确选项后等待页面自动跳转的延迟（秒）
+
+# ── 重试机制 ──
+retry:
+  max_retries: 2              # API / 截图 / 点击操作最大重试次数
+  base_delay: 1.0             # 重试基础延迟（秒），指数递增
+  max_delay: 30.0             # 重试最大延迟（秒）
+  screenshot_retries: 2       # 截图失败重试次数
+  click_retries: 2            # 点击失败重试次数
+
+# ── AI 提问提示词（告知 AI 如何返回答案和位置） ──
+prompt: "分析图片中的题目和选项，选择正确答案。请严格按以下格式返回：\n答案：X\n位置：x%,y%\n说明：X 是 A/B/C/D 中的一个（只返回字母），x% 和 y% 是该正确选项在图片中的大致位置（百分比坐标，相对图片左上角）。"

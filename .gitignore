@@ -1,0 +1,14 @@
+# 虚拟环境
+.venv/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 配置文件（包含 API 密钥，不提交）
+config.yaml
+
+# IDE
+.vscode/
+.idea/
